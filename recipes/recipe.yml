@@ -1,45 +1,99 @@
----
+# recipes/recipe.yml — BlueBuild recipe: Fedora Sway Atomic + dev tooling + codecs
+# Target: Dell XPS 13 9380 (Intel UHD 620)
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# image will be published to ghcr.io/<user>/<name>
-name: template
-# description will be included in the image's metadata
-description: This is my personal OS image.
 
-# the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
-image-version: latest # You can pin to a specific version of Fedora as well
+name: sway-dev
+description: Fedora Sway Atomic with Homebrew, distrobox, Helix, RPM Fusion codecs and Intel VA-API.
 
-# module configuration, executed in order
-# you can include multiple instances of the same module
+base-image: quay.io/fedora-ostree-desktops/sway-atomic
+image-version: 44   # must match the Fedora release of the ISO you installed
+
 modules:
-  - type: files
-    files:
-      - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
-
+  # --- System packages -------------------------------------------------------
   - type: dnf
     repos:
-      copr:
-        - atim/starship
+      nonfree: rpmfusion          # enables RPM Fusion free + nonfree
     install:
       packages:
-        - micro
-        - starship
-    remove:
-      packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
-        - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        # Dev tooling (podman/toolbox already in base)
+        - distrobox
+        - just
+        - helix
+        - git
+        - chezmoi                 # dotfiles (github.com/jesserobertson/dotfiles)
+        - fish                    # dotfiles' run_ scripts use fish
+        - zsh
+        # Build toolchain: atomic base has no C compiler; cargo install / crates need one
+        - gcc
+        - gcc-c++
+        - make
+        - pkgconf-pkg-config
+        - openssl-devel
+        # Sway desktop bits (some already in base; harmless to list)
+        - waybar
+        - fuzzel
+        - mako
+        - foot
+        - swayidle
+        - swaylock
+        - kanshi
+        - brightnessctl
+        - grim
+        - slurp
+        - wl-clipboard
+        - xdg-desktop-portal-wlr
+        # Codecs / hardware video
+        - intel-media-driver      # VA-API for UHD 620 (RPM Fusion nonfree)
+        - libva-utils             # vainfo
+        - gstreamer1-plugins-ugly
+        - gstreamer1-plugins-bad-freeworld
+        - gstreamer1-plugin-libav
 
+  # --- Swap Fedora's ffmpeg-free for full ffmpeg (RPM Fusion's documented method)
+  # --- and turn on staged automatic OS updates
+  - type: script
+    snippets:
+      - dnf -y swap ffmpeg-free ffmpeg --allowerasing
+      - sed -i 's/^#\?AutomaticUpdatePolicy=.*/AutomaticUpdatePolicy=stage/' /etc/rpm-ostreed.conf
+      - systemctl enable rpm-ostreed-automatic.timer
+
+  # --- 1Password desktop + op CLI ---------------------------------------------
+  # The upstream RPM installs into /opt, which isn't part of an atomic image;
+  # bling handles the relocation, the onepassword-cli group and polkit setup.
+  - type: bling
+    install:
+      - 1password
+
+  # --- Fonts (match the macOS casks in dotfiles/packages/brewfile.tmpl) -------
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - FiraCode
+        - FiraMono
+      google-fonts:
+        - Prompt
+
+  # --- Homebrew (Bluefin-style: /home/linuxbrew, auto-update timers) ---------
+  # After first boot:  brew install pixi terraform ruff pyright terraform-ls
+  - type: brew
+
+  # --- Flathub + default apps ------------------------------------------------
+  # NOTE: syntax below is default-flatpaks v2; if the build complains, check the
+  # module docs (v1 used `system: install: [...]` instead of `configurations`).
   - type: default-flatpaks
     configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
-        scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
+      - scope: system
+        notify: true
+        repo:
+          name: flathub
+          title: Flathub
+          url: https://dl.flathub.org/repo/flathub.flatpakrepo
+        install:
           - org.mozilla.firefox
-          - org.gnome.Loupe
-      - scope: user # Also add Flathub user repo, but no user packages
+          - io.mpv.Mpv
+          - com.github.tchx84.Flatseal
+          - org.gnome.Loupe          # image viewer
+          - org.gnome.Papers         # PDF viewer
 
-  - type: signing # this sets up the proper policy & signing files for signed images to work fully
+  # --- Image signing (needs SIGNING_SECRET repo secret + committed cosign.pub)
+  - type: signing
