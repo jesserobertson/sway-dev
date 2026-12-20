@@ -68,6 +68,33 @@ modules:
       - dnf -y swap ffmpeg-free ffmpeg --allowerasing
       - sed -i 's/^#\?AutomaticUpdatePolicy=.*/AutomaticUpdatePolicy=stage/' /etc/rpm-ostreed.conf
       - systemctl enable rpm-ostreed-automatic.timer
+      # Keep shim/GRUB in the ESP in step with the image's kernel. Atomic Fedora
+      # doesn't do this itself, and a stale shim fails Secure Boot on new
+      # kernels ("bad shim signature"). Use bootupd's own unit if it ships one.
+      - |
+        if [ -f /usr/lib/systemd/system/bootloader-update.service ]; then
+          systemctl enable bootloader-update.service
+        else
+          printf '%s\n' '[Unit]' 'Description=Update bootloader (shim/GRUB) to match the booted image' \
+            'ConditionPathExists=/usr/bin/bootupctl' 'After=local-fs.target' \
+            '[Service]' 'Type=oneshot' 'ExecStart=/usr/bin/bootupctl update' \
+            '[Install]' 'WantedBy=multi-user.target' \
+            > /usr/lib/systemd/system/bootupctl-update.service
+          systemctl enable bootupctl-update.service
+        fi
+      # Login screen (SDDM, Fedora's 03-sway-fedora theme) shows the desktop
+      # wallpaper: the `wallpaper` fish function copies it into
+      # /var/lib/sddm-wallpaper, which wheel members can write without sudo.
+      # The theme falls back to its stock background until then.
+      - |
+        theme=/usr/share/sddm/themes/03-sway-fedora
+        if [ -f "$theme/theme.conf" ]; then
+          stock=$(sed -n 's/^background=//p' "$theme/theme.conf")
+          case "$stock" in /*) ;; *) stock="$theme/$stock" ;; esac
+          printf '%s\n' '[General]' 'background=/var/lib/sddm-wallpaper/current.jpg' \
+            "defaultBackground=$stock" > "$theme/theme.conf.user"
+        fi
+        echo 'd /var/lib/sddm-wallpaper 2775 root wheel -' > /usr/lib/tmpfiles.d/sddm-wallpaper.conf
 
   # --- 1Password desktop + op CLI ---------------------------------------------
   # The upstream RPM installs into /opt, which isn't part of an atomic image;
