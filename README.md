@@ -168,7 +168,7 @@ Full list: `grep bindsym ~/.config/sway/config`, `man 5 sway`.
 
 ### Docking
 
-kanshi (`~/.config/kanshi/config`) turns the laptop panel off whenever an external monitor is connected and back on when undocked. Thunderbolt docks must be authorised once: `boltctl list`, then `boltctl enroll --policy auto <uuid>`.
+kanshi (`~/.config/kanshi/config`) turns the laptop panel off whenever an external monitor is connected and back on when undocked. Each profile also restarts swayidle with its own timeouts (`~/.local/bin/sway-idle`): docked locks after 20 min and turns the screen off after 30; on the laptop alone it's 5 and 10. Edit the numbers in that script. Fedora's default `20-swayidle.conf` is replaced by an empty file of the same name in `~/.config/sway/config.d/` so only one swayidle runs. Thunderbolt docks must be authorised once: `boltctl list`, then `boltctl enroll --policy auto <uuid>`.
 
 ---
 
