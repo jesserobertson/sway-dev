@@ -98,6 +98,7 @@ modules:
           - com.github.tchx84.Flatseal
           - org.gnome.Loupe          # image viewer
           - org.gnome.Papers         # PDF viewer
+          - org.gnome.Snapshot       # webcam
 
   # --- Image signing (needs SIGNING_SECRET repo secret + committed cosign.pub)
   - type: signing
