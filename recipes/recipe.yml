@@ -26,6 +26,9 @@ modules:
         # Build toolchain: atomic base has no C compiler; cargo install / crates need one
         - gcc
         - gcc-c++
+        - clang                   # alongside gcc; crates that build C code can use either
+        - clang-devel             # libclang for bindgen (onig_sys and similar)
+        - cmake
         - make
         - pkgconf-pkg-config
         - openssl-devel
