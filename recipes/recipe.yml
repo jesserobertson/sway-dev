@@ -48,6 +48,10 @@ modules:
         - gstreamer1-plugins-ugly
         - gstreamer1-plugins-bad-freeworld
         - gstreamer1-plugin-libav
+        # Proton (official RPMs; image rebuilds pull the latest each day)
+        - https://proton.me/download/mail/linux/ProtonMail-desktop-beta.rpm
+        - https://proton.me/download/PassDesktop/linux/x64/ProtonPass.rpm
+        - NetworkManager-wireguard   # Proton VPN via WireGuard configs (nmcli import)
 
   # --- Swap Fedora's ffmpeg-free for full ffmpeg (RPM Fusion's documented method)
   # --- and turn on staged automatic OS updates
