@@ -29,6 +29,14 @@ modules:
         - make
         - pkgconf-pkg-config
         - openssl-devel
+        # Tauri app builds (e.g. En Croissant) — https://tauri.app/start/prerequisites/
+        - webkit2gtk4.1-devel
+        - libappindicator-gtk3-devel
+        - librsvg2-devel
+        - libxdo-devel
+        - curl
+        - wget
+        - file
         # Sway desktop bits (some already in base; harmless to list)
         - waybar
         - fuzzel
