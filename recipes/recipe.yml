@@ -37,6 +37,10 @@ modules:
         - curl
         - wget
         - file
+        # Profiling and GPU-backend tests (cargo xtask profile / features gpu in nimbus)
+        - perf
+        - mesa-vulkan-drivers     # includes lavapipe, a software Vulkan device
+        - vulkan-tools            # vulkaninfo
         # Sway desktop bits (some already in base; harmless to list)
         - waybar
         - fuzzel
