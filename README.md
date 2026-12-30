@@ -18,7 +18,7 @@ Defined in [`recipes/recipe.yml`](recipes/recipe.yml).
 | Dev tooling | distrobox, just, helix, git, chezmoi, fish, zsh |
 | Build toolchain | gcc, gcc-c++, make, pkgconf, openssl-devel (the atomic base has no compiler) |
 | Tauri builds | webkit2gtk4.1-devel, libappindicator-gtk3-devel, librsvg2-devel, libxdo-devel, curl, wget, file |
-| Desktop | alacritty, foot, fuzzel, mako, swayidle, swaylock, kanshi, brightnessctl, grim, slurp, wl-clipboard, xdg-desktop-portal-wlr |
+| Desktop | alacritty, foot, mako, swayidle, swaylock, kanshi, brightnessctl, grim, slurp, wl-clipboard, xdg-desktop-portal-wlr |
 | Codecs | RPM Fusion, full `ffmpeg` (swapped for `ffmpeg-free`), GStreamer ugly/bad-freeworld/libav, `intel-media-driver` (VA-API) |
 | Apps | 1Password desktop + `op` CLI (via `bling`), Proton Mail, Proton Pass (official RPMs, latest at each build) |
 | Fonts | FiraCode and FiraMono Nerd Fonts (incl. *Propo* variants), Prompt |

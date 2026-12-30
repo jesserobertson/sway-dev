@@ -46,7 +46,6 @@ modules:
         - vulkan-tools            # vulkaninfo
         # Sway desktop bits (some already in base; harmless to list)
         - waybar
-        - fuzzel
         - mako
         - foot
         - alacritty               # terminal used by dotfiles
