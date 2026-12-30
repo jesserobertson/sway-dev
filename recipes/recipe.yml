@@ -64,6 +64,19 @@ modules:
         - gstreamer1-plugins-ugly
         - gstreamer1-plugins-bad-freeworld
         - gstreamer1-plugin-libav
+        # Claude Desktop (installed by files/scripts/install-claude-desktop.sh).
+        # Cowork runs its tasks in a QEMU/KVM VM hosted by the app.
+        - binutils                # `ar`, to unpack the upstream .deb
+        - xz
+        - qemu-system-x86-core
+        - edk2-ovmf
+        - virtiofsd
+        - bubblewrap
+        - socat
+        - openssh-clients
+        - libnotify
+        - libsecret
+        - xdg-desktop-portal-gtk
         # Proton (official RPMs; image rebuilds pull the latest each day)
         - https://proton.me/download/mail/linux/ProtonMail-desktop-beta.rpm
         - https://proton.me/download/PassDesktop/linux/x64/ProtonPass.rpm
@@ -102,6 +115,14 @@ modules:
             "defaultBackground=$stock" > "$theme/theme.conf.user"
         fi
         echo 'd /var/lib/sddm-wallpaper 2775 root wheel -' > /usr/lib/tmpfiles.d/sddm-wallpaper.conf
+
+  # --- Claude Desktop (Chat, Cowork, Claude Code) -----------------------------
+  # Anthropic's Linux beta is Debian/Ubuntu only; the script unpacks its .deb.
+  # Cowork also needs your user in the `kvm` group (one-off, per machine):
+  #   sudo usermod -aG kvm $USER   # then log out and back in
+  - type: script
+    scripts:
+      - install-claude-desktop.sh
 
   # --- 1Password desktop + op CLI ---------------------------------------------
   # The upstream RPM installs into /opt, which isn't part of an atomic image;
