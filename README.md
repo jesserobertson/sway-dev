@@ -17,11 +17,10 @@ Defined in [`recipes/recipe.yml`](recipes/recipe.yml).
 | Base | `quay.io/fedora-ostree-desktops/sway-atomic:44` (Sway, waybar, SDDM, podman, toolbox) |
 | Dev tooling | distrobox, just, helix, git, chezmoi, fish, zsh |
 | Build toolchain | gcc, gcc-c++, make, pkgconf, openssl-devel (the atomic base has no compiler) |
-| Tauri builds | webkit2gtk4.1-devel, libappindicator-gtk3-devel, librsvg2-devel, libxdo-devel, curl, wget, file |
-| Desktop | alacritty, foot, fuzzel, mako, swayidle, swaylock, kanshi, brightnessctl, grim, slurp, wl-clipboard, xdg-desktop-portal-wlr |
+| Desktop | alacritty, mako, swayidle, swaylock, kanshi, brightnessctl, grim, slurp, wl-clipboard, xdg-desktop-portal-wlr |
 | Codecs | RPM Fusion, full `ffmpeg` (swapped for `ffmpeg-free`), GStreamer ugly/bad-freeworld/libav, `intel-media-driver` (VA-API) |
 | Apps | 1Password desktop + `op` CLI (via `bling`), Proton Mail, Proton Pass (official RPMs, latest at each build) |
-| Fonts | FiraCode and FiraMono Nerd Fonts (incl. *Propo* variants), Prompt |
+| Fonts | FiraCode Nerd Font (incl. *Propo* variants), Prompt |
 | Homebrew | Bluefin-style install in `/home/linuxbrew` with auto-update timers |
 | Flatpaks | Flathub enabled; Firefox, mpv, Flatseal, Loupe, Papers |
 | System config | Staged automatic OS updates; bootloader (shim/GRUB) updated at every boot; SDDM login screen reads the desktop wallpaper from `/var/lib/sddm-wallpaper/` |
