@@ -13,6 +13,10 @@ modules:
   - type: dnf
     repos:
       nonfree: rpmfusion          # enables RPM Fusion free + nonfree
+    remove:
+      packages:
+        - foot                    # terminal is alacritty
+        - fuzzel                  # launcher is rofi
     install:
       packages:
         # Dev tooling (podman/toolbox already in base)
@@ -32,11 +36,6 @@ modules:
         - make
         - pkgconf-pkg-config
         - openssl-devel
-        # Tauri app builds (e.g. En Croissant) — https://tauri.app/start/prerequisites/
-        - webkit2gtk4.1-devel
-        - libappindicator-gtk3-devel
-        - librsvg2-devel
-        - libxdo-devel
         - curl
         - wget
         - file
@@ -47,7 +46,6 @@ modules:
         # Sway desktop bits (some already in base; harmless to list)
         - waybar
         - mako
-        - foot
         - alacritty               # terminal used by dotfiles
         - swayidle
         - swaylock
@@ -135,7 +133,6 @@ modules:
     fonts:
       nerd-fonts:
         - FiraCode
-        - FiraMono
       google-fonts:
         - Prompt
 
