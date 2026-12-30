@@ -22,7 +22,7 @@ Defined in [`recipes/recipe.yml`](recipes/recipe.yml).
 | Apps | 1Password desktop + `op` CLI (via `bling`), Proton Mail, Proton Pass (official RPMs, latest at each build) |
 | Fonts | FiraCode Nerd Font (incl. *Propo* variants), Prompt |
 | Homebrew | Bluefin-style install in `/home/linuxbrew` with auto-update timers |
-| Flatpaks | Flathub enabled; Firefox, mpv, Flatseal, Loupe, Papers |
+| Flatpaks | Flathub enabled; Firefox, mpv, Flatseal, Loupe, Papers, Mindwtr |
 | System config | Staged automatic OS updates; bootloader (shim/GRUB) updated at every boot; SDDM login screen reads the desktop wallpaper from `/var/lib/sddm-wallpaper/` |
 
 ---

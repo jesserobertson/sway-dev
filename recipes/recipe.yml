@@ -157,6 +157,7 @@ modules:
           - com.github.tchx84.Flatseal
           - org.gnome.Loupe          # image viewer
           - org.gnome.Papers         # PDF viewer
+          - tech.dongdongbh.mindwtr  # GTD task manager
 
   # --- Image signing (needs SIGNING_SECRET repo secret + committed cosign.pub)
   - type: signing
